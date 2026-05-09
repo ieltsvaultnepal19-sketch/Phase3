@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS VAULT NEPAL – Study Planner</title>
+    <style>
+        :root {
+            --primary: #1e3c72;
+            --primary-light: #2a5298;
+            --accent: #ff6b35;
+            --bg: #f8f9fa;
+            --card: #ffffff;
+            --text: #212529;
+            --text-light: #6c757d;
+            --border: #dee2e6;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --radius: 12px;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #f0f4f8 0%, #e9ecef 100%);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .app-container {
+            max-width: 900px;
+            width: 100%;
+            background: var(--card);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 24px 32px;
+        }
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        .header .subtitle {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+        .main-content {
+            padding: 32px;
+        }
+        .card {
+            background: var(--bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+        }
+        .flex-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+        select, input[type="date"] {
+            padding: 10px 16px;
+            border-radius: 8px;
+            border: 2px solid var(--border);
+            font-family: inherit;
+            font-size: 1rem;
+            background: white;
+            min-width: 160px;
+        }
+        select:focus, input[type="date"]:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        .countdown {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            background: var(--bg);
+            padding: 12px 20px;
+            border-radius: var(--radius);
+            display: inline-block;
+            border: 1px solid var(--border);
+        }
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 12px rgba(30, 60, 114, 0.3);
+        }
+        button:hover {
+            background: var(--primary-light);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(30, 60, 114, 0.4);
+        }
+        button.secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            box-shadow: none;
+        }
+        .schedule-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .schedule-card {
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: center;
+        }
+        .schedule-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        .schedule-card.selected {
+            border-color: var(--accent);
+            background: #fff5f0;
+        }
+        .schedule-card h4 {
+            margin-bottom: 4px;
+            color: var(--primary);
+        }
+        .schedule-card p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        .day-plan {
+            background: white;
+            border-radius: var(--radius);
+            padding: 16px;
+            margin-bottom: 8px;
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .day-plan strong {
+            color: var(--primary);
+        }
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <h1>IELTS VAULT NEPAL</h1>
+            <div class="subtitle">Your personalized 30‑day IELTS study plan</div>
+        </div>
+        <div class="main-content">
+            <!-- Step 1: Band Target + Exam Date -->
+            <div class="card">
+                <h3>1. Set Your Target &amp; Exam Date</h3>
+                <div class="flex-row">
+                    <div>
+                        <label for="band-target">Target Band Score</label>
+                        <select id="band-target">
+                            <option value="5.5">5.5</option>
+                            <option value="6.0">6.0</option>
+                            <option value="6.5" selected>6.5</option>
+                            <option value="7.0">7.0</option>
+                            <option value="7.5">7.5</option>
+                            <option value="8.0">8.0</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="exam-date">Exam Date</label>
+                        <input type="date" id="exam-date">
+                    </div>
+                </div>
+                <div id="countdown-display" class="hidden">
+                    <p style="margin-bottom:8px;"><strong>⏳ Days until exam:</strong></p>
+                    <div class="countdown" id="countdown-timer">--</div>
+                </div>
+            </div>
+
+            <!-- Step 2: Weekly Schedule Options -->
+            <div class="card">
+                <h3>2. Choose Your Weekly Schedule</h3>
+                <p style="margin-bottom:12px;">Pick the schedule that fits your life best.</p>
+                <div class="schedule-cards" id="schedule-cards">
+                    <div class="schedule-card" data-schedule="intensive">
+                        <h4>🔥 Intensive</h4>
+                        <p>6 days/week, 3+ hrs/day</p>
+                    </div>
+                    <div class="schedule-card" data-schedule="balanced">
+                        <h4>⚖️ Balanced</h4>
+                        <p>5 days/week, 2 hrs/day</p>
+                    </div>
+                    <div class="schedule-card" data-schedule="moderate">
+                        <h4>📘 Moderate</h4>
+                        <p>4 days/week, 1.5 hrs/day</p>
+                    </div>
+                    <div class="schedule-card" data-schedule="light">
+                        <h4>🌿 Light</h4>
+                        <p>3 days/week, 1 hr/day</p>
+                    </div>
+                    <div class="schedule-card" data-schedule="weekend">
+                        <h4>📅 Weekend Warrior</h4>
+                        <p>Sat & Sun, 4 hrs/day</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Generate Button -->
+            <button onclick="generatePlan()">📋 Generate My 30‑Day Plan</button>
+            <button class="secondary" onclick="clearPlan()" style="margin-left:12px;">Clear</button>
+
+            <!-- Step 3: 30-Day Plan Display -->
+            <div id="plan-container" class="hidden" style="margin-top: 24px;">
+                <h3>Your 30‑Day Study Plan</h3>
+                <div id="plan-days"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ---------- DOM ELEMENTS ----------
+        const bandSelect = document.getElementById('band-target');
+        const examDateInput = document.getElementById('exam-date');
+        const countdownDisplay = document.getElementById('countdown-display');
+        const countdownTimer = document.getElementById('countdown-timer');
+        const scheduleCards = document.querySelectorAll('.schedule-card');
+        const planContainer = document.getElementById('plan-container');
+        const planDaysDiv = document.getElementById('plan-days');
+
+        // ---------- STATE ----------
+        let selectedSchedule = 'balanced'; // default
+
+        // ---------- INIT ----------
+        // Load saved planner from localStorage
+        const saved = JSON.parse(localStorage.getItem('ieltsvault_planner') || 'null');
+        if (saved) {
+            bandSelect.value = saved.bandTarget || '6.5';
+            examDateInput.value = saved.examDate || '';
+            selectedSchedule = saved.schedule || 'balanced';
+            updateScheduleSelection();
+            if (saved.examDate) updateCountdown();
+            if (saved.plan) {
+                renderPlan(saved.plan);
+            }
+        }
+
+        // Today's date as minimum for exam date
+        const today = new Date().toISOString().split('T')[0];
+        examDateInput.setAttribute('min', today);
+        if (!examDateInput.value) {
+            // default to 30 days from now
+            const d = new Date();
+            d.setDate(d.getDate() + 30);
+            examDateInput.value = d.toISOString().split('T')[0];
+        }
+        updateCountdown();
+
+        // ---------- EVENT LISTENERS ----------
+        examDateInput.addEventListener('change', updateCountdown);
+
+        scheduleCards.forEach(card => {
+            card.addEventListener('click', () => {
+                selectedSchedule = card.dataset.schedule;
+                updateScheduleSelection();
+            });
+        });
+
+        function updateScheduleSelection() {
+            scheduleCards.forEach(c => {
+                c.classList.toggle('selected', c.dataset.schedule === selectedSchedule);
+            });
+        }
+
+        // ---------- COUNTDOWN ----------
+        function updateCountdown() {
+            if (!examDateInput.value) {
+                countdownDisplay.classList.add('hidden');
+                return;
+            }
+            const examDate = new Date(examDateInput.value + 'T00:00:00');
+            const now = new Date();
+            const diffTime = examDate - now;
+            const daysLeft = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            if (daysLeft > 0) {
+                countdownDisplay.classList.remove('hidden');
+                countdownTimer.textContent = `${daysLeft} day${daysLeft !== 1 ? 's' : ''}`;
+            } else if (daysLeft === 0) {
+                countdownDisplay.classList.remove('hidden');
+                countdownTimer.textContent = 'Exam is today!';
+            } else {
+                countdownDisplay.classList.remove('hidden');
+                countdownTimer.textContent = 'Exam passed';
+            }
+        }
+
+        // ---------- GENERATE PLAN ----------
+        function generatePlan() {
+            const bandTarget = bandSelect.value;
+            const examDate = examDateInput.value;
+            if (!examDate) {
+                alert('Please select an exam date.');
+                return;
+            }
+            updateCountdown();
+
+            // Define daily topics (cycle through 4 skills + vocab/grammar)
+            const skills = ['Listening', 'Reading', 'Writing', 'Speaking'];
+            const plan = [];
+
+            for (let day = 1; day <= 30; day++) {
+                let focus, task, duration;
+                const scheduleType = selectedSchedule;
+                const cyclePos = (day - 1) % 5; // 5-day cycle
+
+                // Determine focus based on schedule intensity
+                if (scheduleType === 'intensive') {
+                    // Two skills per day
+                    const primary = skills[(day - 1) % 4];
+                    const secondary = skills[(day) % 4];
+                    focus = `${primary} & ${secondary}`;
+                    task = `Practice ${primary} (45 min) and ${secondary} (45 min). Review mistakes.`;
+                    duration = '3+ hrs';
+                } else if (scheduleType === 'balanced') {
+                    const skill = skills[(day - 1) % 4];
+                    focus = skill;
+                    task = `Complete a full ${skill} section practice. Analyse answers.`;
+                    duration = '2 hrs';
+                } else if (scheduleType === 'moderate') {
+                    if (cyclePos < 4) {
+                        focus = skills[cyclePos];
+                        task = `Timed practice for ${focus} (30 min). Learn 10 new words.`;
+                    } else {
+                        focus = 'Vocabulary & Grammar';
+                        task = 'Revise vocabulary flashcards + 1 grammar mini-lesson.';
+                    }
+                    duration = '1.5 hrs';
+                } else if (scheduleType === 'light') {
+                    if (cyclePos < 3) {
+                        focus = skills[cyclePos];
+                        task = `Short ${focus} exercise (20 min).`;
+                    } else if (cyclePos === 3) {
+                        focus = 'Vocabulary';
+                        task = 'Learn 8 new topic words.';
+                    } else {
+                        focus = 'Review';
+                        task = 'Review mistakes from previous days.';
+                    }
+                    duration = '1 hr';
+                } else if (scheduleType === 'weekend') {
+                    // Only Sat & Sun (day 6,7,13,14,20,21,27,28)
+                    const dayOfMonth = (new Date(new Date(examDate).getTime() - (30 - day) * 86400000)).getDay(); // approximate
+                    const satSunDays = [6,7,13,14,20,21,27,28];
+                    if (!satSunDays.includes(day)) {
+                        focus = 'Rest day';
+                        task = 'Light vocabulary review (optional)';
+                        duration = '0';
+                    } else {
+                        const skillPair = `${skills[(day - 1) % 4]} & ${skills[(day) % 4]}`;
+                        focus = skillPair;
+                        task = `Full morning session: ${skillPair}. Afternoon: mock test review.`;
+                        duration = '4 hrs';
+                    }
+                }
+
+                plan.push({
+                    day,
+                    focus,
+                    task,
+                    duration
+                });
+            }
+
+            // Save to state & localStorage
+            const plannerData = {
+                bandTarget,
+                examDate,
+                schedule: selectedSchedule,
+                plan
+            };
+            localStorage.setItem('ieltsvault_planner', JSON.stringify(plannerData));
+            renderPlan(plan);
+        }
+
+        function renderPlan(plan) {
+            planContainer.classList.remove('hidden');
+            planDaysDiv.innerHTML = plan.map(p => `
+                <div class="day-plan">
+                    <div>
+                        <strong>Day ${p.day}</strong> – ${p.focus}
+                        <p style="margin-top:4px;font-size:0.9rem;color:var(--text-light);">${p.task}</p>
+                    </div>
+                    <span style="font-weight:600;color:var(--primary);">${p.duration}</span>
+                </div>
+            `).join('');
+        }
+
+        function clearPlan() {
+            localStorage.removeItem('ieltsvault_planner');
+            planContainer.classList.add('hidden');
+            planDaysDiv.innerHTML = '';
+            // Reset to defaults
+            bandSelect.value = '6.5';
+            const d = new Date();
+            d.setDate(d.getDate() + 30);
+            examDateInput.value = d.toISOString().split('T')[0];
+            selectedSchedule = 'balanced';
+            updateScheduleSelection();
+            updateCountdown();
+        }
+
+        // Initial countdown display
+        if (examDateInput.value) updateCountdown();
+    </script>
+</body>
+</html>
